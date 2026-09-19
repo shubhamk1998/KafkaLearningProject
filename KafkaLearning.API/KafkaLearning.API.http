@@ -1,0 +1,6 @@
+@KafkaLearning.API_HostAddress = http://localhost:5080
+
+GET {{KafkaLearning.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

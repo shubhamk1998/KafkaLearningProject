@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KafkaLearning.Application\KafkaLearning.Application.csproj" />
+    <ProjectReference Include="..\KafkaLearning.Contracts\KafkaLearning.Contracts.csproj" />
+    <ProjectReference Include="..\KafkaLearning.Infrastructure\KafkaLearning.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
