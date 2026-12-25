@@ -8,22 +8,22 @@ namespace KafkaLearning.API.Controllers
     [Route("api/[controller]")]
     public class OrdersController : ControllerBase
     {
-        private readonly IOrderPublisher _orderPublisher;
+        private readonly IOrderService _orderService;
 
-        public OrdersController(IOrderPublisher orderPublisher)
+        public OrdersController(IOrderService orderService)
         {
-            _orderPublisher = orderPublisher;
+            _orderService = orderService;
         }
 
         [HttpPost]
         public async Task<IActionResult> CreateOrder(Order order)
         {
-            await _orderPublisher.PublishAsync(order);
+            var createdOrder = await _orderService.CreateOrderAsync(order);
 
             return Ok(new
             {
-                Message = "Order published successfully",
-                Order = order
+                Message = "Order created and event published successfully",
+                Order = createdOrder
             });
         }
     }
