@@ -1,4 +1,5 @@
-﻿using KafkaLearning.Application.Interfaces;
+﻿using KafkaLearning.Application.DTOs;
+using KafkaLearning.Application.Interfaces;
 using KafkaLearning.Application.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,9 +17,10 @@ namespace KafkaLearning.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateOrder(Order order)
+        public async Task<IActionResult> CreateOrder(
+            [FromBody] CreateOrderRequest request)
         {
-            var createdOrder = await _orderService.CreateOrderAsync(order);
+            var createdOrder = await _orderService.CreateOrderAsync(request);
 
             return Ok(new
             {

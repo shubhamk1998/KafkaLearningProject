@@ -11,6 +11,7 @@ namespace KafkaLearning.Infrastructure.Data
         {
         }
         public DbSet<Order> Orders { get; set; }
+        public DbSet<OutboxMessage> OutboxMessages { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -31,6 +32,32 @@ namespace KafkaLearning.Infrastructure.Data
             modelBuilder.Entity<Order>()
                 .Property(o => o.UpdatedAt)
                 .IsRequired(false);
+
+            modelBuilder.Entity<OutboxMessage>(entity =>
+            {
+                entity.HasKey(x => x.Id);
+
+                entity.Property(x => x.EventType)
+                    .IsRequired()
+                    .HasMaxLength(200);
+
+                entity.Property(x => x.Payload)
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                entity.Property(x => x.CreatedAt)
+                    .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                entity.Property(x => x.ErrorMessage)
+                    .HasMaxLength(4000);
+
+                entity.HasIndex(x => new
+                {
+                    x.ProcessedAt,
+                    x.CreatedAt
+                });
+            });
+
         }
     }
 }

@@ -1,8 +1,6 @@
 ﻿using Confluent.Kafka;
 using KafkaLearning.Application.Interfaces;
-using KafkaLearning.Application.Models;
-using System.Text.Json;
-using KafkaLearning.Contracts.Events;
+using System.Text;
 
 namespace KafkaLearning.Infrastructure.Kafka
 {
@@ -17,29 +15,23 @@ namespace KafkaLearning.Infrastructure.Kafka
                 BootstrapServers = "localhost:9092"
             };
 
-            _producer = new ProducerBuilder<Null, string>(config)
-                .Build();
+            _producer = new ProducerBuilder<Null, string>(config).Build();
         }
 
-        public async Task PublishAsync(Order order)
+        public async Task PublishAsync(string eventType, string payload)
         {
-            var orderCreatedEvent = new OrderCreatedEvent
+            var message = new Message<Null, string>
             {
-                OrderId = order.OrderId,
-                CustomerId = order.CustomerId,
-                ProductId = order.ProductId,
-                Quantity = order.Quantity,
-                Amount = order.Amount
+                Value = payload,
+                Headers = new Headers
+                {
+                    new Header(
+                        "event-type",
+                        Encoding.UTF8.GetBytes(eventType))
+                }
             };
 
-            var jsonMessage = JsonSerializer.Serialize(orderCreatedEvent);
-
-            await _producer.ProduceAsync(
-                "orders",
-                new Message<Null, string>
-                {
-                    Value = jsonMessage
-                });
+            await _producer.ProduceAsync("orders", message);
         }
     }
 }

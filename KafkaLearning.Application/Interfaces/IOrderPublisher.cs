@@ -9,6 +9,6 @@ namespace KafkaLearning.Application.Interfaces
 {
     public interface IOrderPublisher
     {
-        Task PublishAsync(Order order);
+        Task PublishAsync(string eventType, string payload);
     }
 }

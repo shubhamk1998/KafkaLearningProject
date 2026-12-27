@@ -1,5 +1,9 @@
+using FluentValidation;
+using KafkaLearning.API.Middleware;
+using KafkaLearning.Application.DTOs;
 using KafkaLearning.Application.Interfaces;
 using KafkaLearning.Application.Services;
+using KafkaLearning.Application.Validators;
 using KafkaLearning.Infrastructure.Data;
 using KafkaLearning.Infrastructure.Kafka;
 using KafkaLearning.Infrastructure.Repositories;
@@ -27,12 +31,18 @@ var connectionStringBuilder = new SqlConnectionStringBuilder(
 var connectionString = connectionStringBuilder.ConnectionString;
 
 builder.Services.AddDbContext<OrderDbContext>(options =>
-    options.UseSqlServer(connectionString));
+    options.UseSqlServer(
+        connectionString,
+        sqlOptions => sqlOptions.MigrationsAssembly("KafkaLearning.API")));
 
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 
+builder.Services.AddScoped<IValidator<CreateOrderRequest>, CreateOrderRequestValidator>();
+
 var app = builder.Build();
+
+app.UseMiddleware<GlobalExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

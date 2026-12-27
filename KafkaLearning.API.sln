@@ -22,6 +22,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KafkaLearning.InventoryServ
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KafkaLearning.API", "KafkaLearning.API\KafkaLearning.API.csproj", "{D45865A0-BFC2-339E-B871-BE36331595D3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KafkaLearning.OutboxWorker", "KafkaLearning.OutboxWorker\KafkaLearning.OutboxWorker.csproj", "{4FC20728-F750-41D7-9FD5-C4C5639695DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KafkaLearning.Auth.API", "KafkaLearning.Auth.API\KafkaLearning.Auth.API.csproj", "{B7F873D4-941F-4F02-9655-9D7BCB532C3F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -116,6 +120,30 @@ Global
 		{D45865A0-BFC2-339E-B871-BE36331595D3}.Release|x64.Build.0 = Release|Any CPU
 		{D45865A0-BFC2-339E-B871-BE36331595D3}.Release|x86.ActiveCfg = Release|Any CPU
 		{D45865A0-BFC2-339E-B871-BE36331595D3}.Release|x86.Build.0 = Release|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Debug|x64.Build.0 = Debug|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Debug|x86.Build.0 = Debug|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Release|x64.ActiveCfg = Release|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Release|x64.Build.0 = Release|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Release|x86.ActiveCfg = Release|Any CPU
+		{4FC20728-F750-41D7-9FD5-C4C5639695DE}.Release|x86.Build.0 = Release|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Debug|x64.Build.0 = Debug|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Debug|x86.Build.0 = Debug|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Release|x64.ActiveCfg = Release|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Release|x64.Build.0 = Release|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Release|x86.ActiveCfg = Release|Any CPU
+		{B7F873D4-941F-4F02-9655-9D7BCB532C3F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
